@@ -5,7 +5,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 # Final image: plain Alpine plus only the node binary and its runtime libraries (libstdc++, libatomic).
 # No npm, npx, corepack or yarn, and no Node base-image tooling.
-FROM alpine:3.24.3
+FROM alpine:3.25.0
 LABEL org.opencontainers.image.licenses="MIT"
 RUN apk upgrade --no-cache && apk add --no-cache libstdc++ libatomic \
     && addgroup -S -g 1000 node && adduser -S -u 1000 -G node -s /sbin/nologin node
