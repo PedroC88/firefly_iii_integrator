@@ -1,4 +1,4 @@
-FROM node:26-alpine AS deps
+FROM node:26.15.1-alpine AS deps
 WORKDIR /app
 COPY src/package.json src/package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
