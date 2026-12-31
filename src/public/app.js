@@ -713,7 +713,7 @@ async function adminUsersPage() {
 async function adminSettingsPage() {
   if (!me.isAdmin) return forbidden();
   const s = await api('GET', '/api/admin/settings');
-  shell('', `<h1>System settings</h1><div class="card"><label class="switch"><input type="checkbox" id="reg" ${s.allowRegistration ? 'checked' : ''}> Allow new user registration</label>
+  shell('', `<div class="page-heading"><h1>System settings</h1><span class="version-label" aria-label="Application version">v${esc(s.version)}</span></div><div class="card"><label class="switch"><input type="checkbox" id="reg" ${s.allowRegistration ? 'checked' : ''}> Allow new user registration</label>
     <p class="hint">Disabled by default. When off, only global admins can create users.</p></div>`);
   $('#reg').onchange = async (e) => {
     try { const r = await api('PUT', '/api/admin/settings', { allowRegistration: e.target.checked }); notify.success(`Registration ${r.allowRegistration ? 'enabled' : 'disabled'}.`); }

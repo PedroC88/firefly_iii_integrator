@@ -3,6 +3,7 @@ const { pool, tx } = require('../lib/db');
 const { hashPassword } = require('../lib/security');
 const { getSettings } = require('../lib/settings');
 const v = require('../lib/validation');
+const { version } = require('../package.json');
 
 const row = (u) => ({ id: u.id, email: u.email, isAdmin: u.is_admin, createdAt: u.created_at, lastLoginAt: u.last_login_at });
 const idParam = { params: { type: 'object', properties: { id: { type: 'integer', minimum: 1 } } } };
@@ -13,7 +14,7 @@ module.exports = async function (app) {
 
     admin.get('/api/admin/settings', async () => {
       const s = await getSettings();
-      return { allowRegistration: s.allowRegistration === true };
+      return { allowRegistration: s.allowRegistration === true, version };
     });
 
     admin.put('/api/admin/settings', async (req) => {
