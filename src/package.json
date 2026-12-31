@@ -1,6 +1,6 @@
 {
   "name": "firefly-iii-integrator",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "license": "MIT",
   "private": true,
   "description": "FireFly III integrator",
@@ -26,6 +26,6 @@
     "yaml": "^2.9.1"
   },
   "overrides": {
-    "glob": "^15.0.3"
+    "glob": "^15.0.14"
   }
 }
